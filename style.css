@@ -219,6 +219,7 @@ h3 { font-size: 1rem; margin: 12px 0 8px; }
   display: flex; align-items: flex-end; justify-content: center;
   z-index: 100;
 }
+.modal[hidden] { display: none; }
 .modal-content {
   background: white;
   width: 100%;
