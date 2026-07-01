@@ -1,0 +1,8 @@
+{
+  "name": "Mi Clóset",
+  "short_name": "Clóset",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff7f9",
+  "theme_color": "#e07a9b"
+}
