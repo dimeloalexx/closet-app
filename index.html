@@ -6,7 +6,7 @@
 <title>Mi Clóset</title>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#e07a9b" />
-<link rel="stylesheet" href="style.css?v=3" />
+<link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 <header class="topbar">
@@ -55,8 +55,8 @@
     <h2>Pruébatelo (con IA, gratis)</h2>
     <p class="hint">
       1) Guarda tu foto de referencia (de cuerpo completo, buena luz, fondo simple).<br />
-      2) Descarga la foto de la prenda que quieras probar.<br />
-      3) Súbelas en el visor de abajo y espera el resultado.
+      2) Elige la prenda que quieras probar.<br />
+      3) Toca "Probar con IA" y espera el resultado, aquí mismo.
     </p>
 
     <div class="profile-box">
@@ -67,14 +67,25 @@
       </label>
     </div>
 
-    <div id="tryon-outfit-picker"></div>
+    <div id="tryon-item-picker"></div>
 
-    <div class="tryon-links">
-      <a class="btn-primary tryon-link" href="https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On" target="_blank" rel="noopener">Abrir Kolors Virtual Try-On ↗</a>
-      <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/yisol/IDM-VTON" target="_blank" rel="noopener">Abrir IDM-VTON ↗</a>
-      <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/levihsu/OOTDiffusion" target="_blank" rel="noopener">Abrir OOTDiffusion ↗</a>
+    <div class="tryon-result-box">
+      <div id="tryon-result" class="tryon-result">
+        <span class="flatlay-empty">Elige tu foto y una prenda, luego toca "Probar con IA".</span>
+      </div>
+      <button id="btn-tryon-generate" class="btn-primary" disabled>✨ Probar con IA</button>
+      <p id="tryon-status" class="hint small"></p>
     </div>
-    <p class="hint small">Se abren en una pestaña nueva de Hugging Face (gratis, sin cuenta). Ahí sube tu foto y la de la prenda que descargaste arriba. Son visores gratuitos y de comunidad, así que a veces tardan en cargar o están ocupados (usan GPUs compartidas) — si uno no responde, prueba otro de la lista.</p>
+
+    <details class="tryon-fallback">
+      <summary>¿No funcionó? Prueba estos visores manualmente</summary>
+      <div class="tryon-links">
+        <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/yisol/IDM-VTON" target="_blank" rel="noopener">Abrir IDM-VTON ↗</a>
+        <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On" target="_blank" rel="noopener">Abrir Kolors Virtual Try-On ↗</a>
+        <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/levihsu/OOTDiffusion" target="_blank" rel="noopener">Abrir OOTDiffusion ↗</a>
+      </div>
+      <p class="hint small">Se abren en una pestaña nueva de Hugging Face (gratis, sin cuenta). Ahí subes tu foto y la de la prenda a mano.</p>
+    </details>
   </section>
 </main>
 
@@ -104,6 +115,6 @@
   </div>
 </div>
 
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

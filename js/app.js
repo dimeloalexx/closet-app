@@ -17,6 +17,8 @@ let allItems = [];
 let activeFilter = "all";
 let builderSelection = {};
 let pendingItemBlob = null;
+let selectedTryonItemId = null;
+let tryonClientPromise = null;
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
@@ -293,45 +295,91 @@ $("#profile-input").addEventListener("change", async (e) => {
   if (!file) return;
   await ProfileDB.set(file);
   await renderProfilePreview();
+  await updateGenerateButtonState();
 });
 
-function downloadBlob(blob, filename) {
-  const a = document.createElement("a");
-  a.href = blobUrl(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
 function renderTryonPicker() {
-  const el = $("#tryon-outfit-picker");
+  const el = $("#tryon-item-picker");
   el.innerHTML = "";
-  if (allItems.length === 0) return;
-  const label = document.createElement("label");
+  if (allItems.length === 0) {
+    el.innerHTML = '<p class="flatlay-empty">Agrega prendas en la pestaña Clóset primero.</p>';
+    return;
+  }
+  const label = document.createElement("p");
   label.style.fontWeight = "600";
   label.style.fontSize = "0.85rem";
-  label.textContent = "Descarga la prenda que quieras subir al visor:";
+  label.textContent = "Elige la prenda a probar:";
   el.appendChild(label);
 
-  allItems.forEach((item, idx) => {
+  allItems.forEach((item) => {
     const row = document.createElement("div");
-    row.className = "tryon-outfit-item";
+    row.className = "tryon-outfit-item" + (selectedTryonItemId === item.id ? " selected" : "");
     row.innerHTML = `
       <img src="${blobUrl(item.photo)}" />
       <span class="name">${catLabel(item.category)}${item.note ? " · " + item.note : ""}</span>
-      <button class="btn-secondary">Descargar</button>
     `;
-    row.querySelector("button").addEventListener("click", () => {
-      downloadBlob(item.photo, `prenda-${idx + 1}.jpg`);
+    row.addEventListener("click", async () => {
+      selectedTryonItemId = item.id;
+      renderTryonPicker();
+      await updateGenerateButtonState();
     });
     el.appendChild(row);
   });
 }
+
+async function updateGenerateButtonState() {
+  const profile = await ProfileDB.get();
+  $("#btn-tryon-generate").disabled = !(profile?.photo && selectedTryonItemId);
+}
+
+$("#btn-tryon-generate").addEventListener("click", async () => {
+  const profile = await ProfileDB.get();
+  const item = itemById(selectedTryonItemId);
+  if (!profile?.photo || !item) return;
+
+  const resultBox = $("#tryon-result");
+  const statusEl = $("#tryon-status");
+  const btn = $("#btn-tryon-generate");
+  btn.disabled = true;
+  resultBox.innerHTML = '<span class="flatlay-empty">Generando… puede tardar 30-90 segundos (usa una GPU gratuita compartida).</span>';
+  statusEl.textContent = "";
+
+  try {
+    const { Client, handle_file } = await import("https://esm.sh/@gradio/client");
+    if (!tryonClientPromise) {
+      statusEl.textContent = "Conectando con el visor…";
+      tryonClientPromise = Client.connect("yisol/IDM-VTON");
+    }
+    const client = await tryonClientPromise;
+    statusEl.textContent = "Generando la imagen…";
+    const result = await client.predict("/tryon", {
+      dict: { background: handle_file(profile.photo), layers: [], composite: null },
+      garm_img: handle_file(item.photo),
+      garment_des: item.note || catLabel(item.category),
+      is_checked: true,
+      is_checked_crop: false,
+      denoise_steps: 30,
+      seed: 42,
+    });
+    const output = result.data?.[0];
+    const imgUrl = output?.url;
+    if (!imgUrl) throw new Error("Respuesta sin imagen");
+    resultBox.innerHTML = `<img src="${imgUrl}" alt="Resultado del try-on" />`;
+    statusEl.textContent = "¡Listo!";
+  } catch (err) {
+    console.error("Try-on error:", err);
+    resultBox.innerHTML = '<span class="flatlay-empty">No se pudo generar (el visor puede estar ocupado, dormido, o sin cupo gratis por ahora). Intenta de nuevo en un momento o usa los enlaces manuales de abajo.</span>';
+    statusEl.textContent = "";
+    tryonClientPromise = null;
+  } finally {
+    btn.disabled = !!(profile?.photo && selectedTryonItemId);
+  }
+});
 
 /* ---------- Init ---------- */
 (async function init() {
   await renderProfilePreview();
   await loadItems();
   await loadOutfits();
+  await updateGenerateButtonState();
 })();

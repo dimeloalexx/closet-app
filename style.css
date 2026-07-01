@@ -277,13 +277,36 @@ h3 { font-size: 1rem; margin: 12px 0 8px; }
 .tryon-outfit-item {
   display: flex; align-items: center; gap: 10px;
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: 10px;
   padding: 8px;
   margin-bottom: 6px;
+  cursor: pointer;
 }
+.tryon-outfit-item.selected { border-color: var(--pink); box-shadow: 0 0 0 2px rgba(224,122,155,0.3); }
 .tryon-outfit-item img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
 .tryon-outfit-item .name { flex: 1; font-size: 0.85rem; }
+
+.tryon-result-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 16px 0;
+  text-align: center;
+}
+.tryon-result {
+  min-height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fafafa;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.tryon-result img { max-width: 100%; max-height: 420px; object-fit: contain; }
+
+.tryon-fallback { margin: 10px 0 20px; font-size: 0.85rem; }
+.tryon-fallback summary { cursor: pointer; color: var(--pink-dark); font-weight: 600; }
 
 .tryon-links {
   display: flex;
