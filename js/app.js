@@ -329,10 +329,6 @@ function renderTryonPicker() {
   });
 }
 
-$("#space-select").addEventListener("change", (e) => {
-  $("#tryon-frame").src = e.target.value;
-});
-
 /* ---------- Init ---------- */
 (async function init() {
   await renderProfilePreview();

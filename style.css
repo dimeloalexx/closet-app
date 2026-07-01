@@ -285,13 +285,10 @@ h3 { font-size: 1rem; margin: 12px 0 8px; }
 .tryon-outfit-item img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
 .tryon-outfit-item .name { flex: 1; font-size: 0.85rem; }
 
-.tryon-space-picker { margin: 14px 0 8px; font-size: 0.85rem; }
-.tryon-space-picker select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); margin-left: 6px; }
-
-.tryon-frame {
-  width: 100%;
-  height: 600px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-top: 10px;
+.tryon-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 8px;
 }
+.tryon-link { text-align: center; text-decoration: none; }

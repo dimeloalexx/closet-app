@@ -6,7 +6,7 @@
 <title>Mi Clóset</title>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#e07a9b" />
-<link rel="stylesheet" href="style.css?v=2" />
+<link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 <header class="topbar">
@@ -69,17 +69,12 @@
 
     <div id="tryon-outfit-picker"></div>
 
-    <div class="tryon-space-picker">
-      <label for="space-select">Visor de IA:</label>
-      <select id="space-select">
-        <option value="https://kwai-kolors-kolors-virtual-try-on.hf.space">Kolors Virtual Try-On</option>
-        <option value="https://levihsu-ootdiffusion.hf.space">OOTDiffusion</option>
-        <option value="https://yisol-idm-vton.hf.space">IDM-VTON</option>
-      </select>
+    <div class="tryon-links">
+      <a class="btn-primary tryon-link" href="https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On" target="_blank" rel="noopener">Abrir Kolors Virtual Try-On ↗</a>
+      <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/yisol/IDM-VTON" target="_blank" rel="noopener">Abrir IDM-VTON ↗</a>
+      <a class="btn-secondary tryon-link" href="https://huggingface.co/spaces/levihsu/OOTDiffusion" target="_blank" rel="noopener">Abrir OOTDiffusion ↗</a>
     </div>
-
-    <iframe id="tryon-frame" class="tryon-frame" src="https://kwai-kolors-kolors-virtual-try-on.hf.space" loading="lazy"></iframe>
-    <p class="hint small">Estos visores son gratuitos y de comunidad, así que a veces tardan en cargar o están ocupados (usan GPUs compartidas). Si uno no responde, prueba otro del menú.</p>
+    <p class="hint small">Se abren en una pestaña nueva de Hugging Face (gratis, sin cuenta). Ahí sube tu foto y la de la prenda que descargaste arriba. Son visores gratuitos y de comunidad, así que a veces tardan en cargar o están ocupados (usan GPUs compartidas) — si uno no responde, prueba otro de la lista.</p>
   </section>
 </main>
 
@@ -109,6 +104,6 @@
   </div>
 </div>
 
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
